@@ -662,12 +662,6 @@
 
   $('#btnSamplePhoto').addEventListener('click', openRooms);
   $('#btnSamplePhoto2').addEventListener('click', openRooms);
-  $('#btnSamplePhotoOld') && $('#btnSamplePhotoOld').addEventListener('click', function () {
-    var p = samplePhoto();
-    state.photos.push(p); ui.photo = p.id; persist(); renderPhotos();
-    toast('Foto de exemplo criada. Toque na parede para testar.');
-  });
-
   function photoHasMarks(ph) {
     var w = works[ph.id];
     if (w) return Object.keys(w.masks).some(function (s) { return w.coverage(s) > 0; });
@@ -842,28 +836,6 @@
       else { toast('Coloque a chave do Gemini em Configurações.', true); openSettings(); }
     });
   });
-
-  /* synthetic room so the tool can be tried without a client photo */
-  function samplePhoto() {
-    var W = 1200, H = 860, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d');
-    function lin(x0, y0, x1, y1, stops) { var gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); }); return gr; }
-    g.fillStyle = lin(0, 0, 0, 130, [[0, '#d9d6cf'], [1, '#ebe8e1']]); g.fillRect(0, 0, W, 130);              // ceiling
-    g.fillStyle = '#f3f1ec'; g.fillRect(0, 120, W, 14);                                                     // crown
-    g.fillStyle = lin(0, 0, W, 0, [[0, '#b7b0a3'], [0.45, '#cfc8bb'], [1, '#bdb6a9']]); g.fillRect(0, 134, W, 556); // wall
-    g.fillStyle = lin(0, 0, 0, H, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.08)']]); g.fillRect(0, 134, W, 556);
-    g.fillStyle = '#f1efea'; g.fillRect(700, 210, 330, 300);                                                // window casing
-    g.fillStyle = lin(0, 232, 0, 488, [[0, '#a9cdeb'], [0.55, '#cfe2f1'], [0.56, '#7f9c6a'], [1, '#5f7d4c']]); g.fillRect(722, 232, 286, 256);
-    g.fillStyle = '#f1efea'; g.fillRect(860, 232, 10, 256); g.fillRect(722, 356, 286, 10);
-    g.fillStyle = '#f2f0eb'; g.fillRect(0, 690, W, 34);                                                     // baseboard
-    g.fillStyle = lin(0, 724, 0, H, [[0, '#9a7452'], [1, '#7d5b3e']]); g.fillRect(0, 724, W, H - 724);     // floor
-    g.fillStyle = '#5a6670'; g.fillRect(90, 520, 470, 150); g.fillRect(70, 470, 60, 200); g.fillRect(520, 470, 60, 200); // sofa
-    g.fillStyle = '#6b7882'; g.fillRect(110, 440, 430, 110);
-    g.fillStyle = '#c8a24a'; g.fillRect(250, 250, 160, 120); g.fillStyle = '#2f3d4c'; g.fillRect(262, 262, 136, 96); // art
-    g.fillStyle = 'rgba(255,255,255,.25)';
-    g.beginPath(); g.moveTo(1030, 134); g.lineTo(1200, 134); g.lineTo(1200, 690); g.lineTo(1030, 690); g.fill();
-    return { id: 'p' + Date.now().toString(36), name: 'Sample room', w: W, h: H, src: c.toDataURL('image/jpeg', 0.92), masks: {}, renders: {}, ai: {}, useAi: {} };
-  }
 
   /* ---------- 4. presentation ---------- */
   function logoSrc() { return settings.logo || 'assets/logo.svg'; }

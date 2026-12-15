@@ -11,10 +11,18 @@ from PIL import Image
 
 ROOMS = [
     ('living', 'Sala de estar', 'Living room', 'interior'),
-    ('bedroom', 'Quarto (parede de destaque)', 'Bedroom', 'interior'),
+    ('family', 'Sala com lareira e estantes', 'Family room', 'interior'),
     ('kitchen', 'Cozinha', 'Kitchen', 'interior'),
+    ('kitchen2', 'Cozinha com ilha', 'Kitchen with island', 'interior'),
     ('dining', 'Sala de jantar', 'Dining room', 'interior'),
+    ('primary', 'Suíte principal', 'Primary bedroom', 'interior'),
+    ('bedroom', 'Quarto (parede de destaque)', 'Bedroom', 'interior'),
+    ('kids', 'Quarto infantil / hóspedes', 'Kids room', 'interior'),
+    ('bathroom', 'Banheiro', 'Bathroom', 'interior'),
+    ('office', 'Escritório', 'Home office', 'interior'),
+    ('hallway', 'Corredor', 'Hallway', 'interior'),
     ('exterior', 'Fachada colonial', 'Colonial exterior', 'exterior'),
+    ('exterior2', 'Fachada térrea com varanda', 'Ranch exterior', 'exterior'),
 ]
 LABELS = {1: 'walls', 2: 'ceiling', 3: 'trim', 4: 'doors', 5: 'cabinets', 6: 'accent'}
 

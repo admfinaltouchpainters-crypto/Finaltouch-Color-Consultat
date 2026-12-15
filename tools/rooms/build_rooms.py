@@ -315,30 +315,30 @@ def window(wall, wall_obj, W, D, cx, sill, ww, wh, shutters=False):
         y = D
         cut(wall_obj, (ww, 0.6, wh), (cx, y, sill + wh / 2))
         cw = 0.075; dp = 0.02
-        box('win_cas_l', (cw, dp, wh + 2 * cw), (cx - ww / 2 - cw / 2, y - dp / 2, sill + wh / 2), m, 'trim', 0.004)
-        box('win_cas_r', (cw, dp, wh + 2 * cw), (cx + ww / 2 + cw / 2, y - dp / 2, sill + wh / 2), m, 'trim', 0.004)
+        box('win_cas_l', (cw, dp, wh + cw), (cx - ww / 2 - cw / 2, y - dp / 2, sill + (wh + cw) / 2), m, 'trim', 0.004)
+        box('win_cas_r', (cw, dp, wh + cw), (cx + ww / 2 + cw / 2, y - dp / 2, sill + (wh + cw) / 2), m, 'trim', 0.004)
         box('win_cas_t', (ww + 2 * cw + 0.04, dp + 0.01, cw + 0.02), (cx, y - dp / 2, sill + wh + cw / 2 + 0.01), m, 'trim', 0.004)
         box('win_sill', (ww + 2 * cw + 0.08, 0.07, 0.03), (cx, y - 0.035, sill - 0.015), m, 'trim', 0.006)
         box('win_apron', (ww + 2 * cw, dp, 0.08), (cx, y - dp / 2, sill - 0.07), m, 'trim', 0.004)
         # jambs (reveal inside the wall thickness)
         box('win_jamb_l', (0.02, T, wh), (cx - ww / 2 + 0.01, y + T / 2, sill + wh / 2), m, 'trim')
         box('win_jamb_r', (0.02, T, wh), (cx + ww / 2 - 0.01, y + T / 2, sill + wh / 2), m, 'trim')
-        box('win_jamb_t', (ww, T, 0.02), (cx, y + T / 2, sill + wh - 0.01), m, 'trim')
-        box('win_stool', (ww, T, 0.02), (cx, y + T / 2, sill + 0.01), m, 'trim')
+        box('win_jamb_t', (ww - 0.04, T, 0.02), (cx, y + T / 2, sill + wh - 0.01), m, 'trim')
+        box('win_stool', (ww - 0.04, T, 0.02), (cx, y + T / 2, sill + 0.01), m, 'trim')
         # sash frame + muntins (double hung look)
         sy = y + T * 0.55
         f = 0.045
-        box('sash_mid', (ww, 0.05, 0.05), (cx, sy, sill + wh / 2), m, 'trim')
+        box('sash_mid', (ww - 2 * f, 0.05, 0.05), (cx, sy, sill + wh / 2), m, 'trim')
         box('sash_l', (f, 0.04, wh), (cx - ww / 2 + f / 2, sy, sill + wh / 2), m, 'trim')
         box('sash_r', (f, 0.04, wh), (cx + ww / 2 - f / 2, sy, sill + wh / 2), m, 'trim')
-        box('sash_t', (ww, 0.04, f), (cx, sy, sill + wh - f / 2), m, 'trim')
-        box('sash_b', (ww, 0.04, f), (cx, sy, sill + f / 2), m, 'trim')
+        box('sash_t', (ww - 2 * f, 0.04, f), (cx, sy, sill + wh - f / 2), m, 'trim')
+        box('sash_b', (ww - 2 * f, 0.04, f), (cx, sy, sill + f / 2), m, 'trim')
         n = 2 if ww < 1.3 else 3
         for i in range(1, n):
             xx = cx - ww / 2 + ww * i / n
             box('munt_v%d' % i, (0.018, 0.03, wh), (xx, sy, sill + wh / 2), m, 'trim')
         for j in (1, 3):
-            box('munt_h%d' % j, (ww, 0.03, 0.018), (cx, sy, sill + wh * j / 4), m, 'trim')
+            box('munt_h%d' % j, (ww - 2 * f, 0.026, 0.018), (cx, sy, sill + wh * j / 4), m, 'trim')
         box('glass', (ww, 0.006, wh), (cx, sy + 0.01, sill + wh / 2), glass())
     elif wall in ('left', 'right'):
         x = 0 if wall == 'left' else W
@@ -346,26 +346,26 @@ def window(wall, wall_obj, W, D, cx, sill, ww, wh, shutters=False):
         cut(wall_obj, (0.6, ww, wh), (x, cx, sill + wh / 2))
         cw = 0.075; dp = 0.02
         xi = x + sgn * dp / 2
-        box('win_cas_l', (dp, cw, wh + 2 * cw), (xi, cx - ww / 2 - cw / 2, sill + wh / 2), m, 'trim', 0.004)
-        box('win_cas_r', (dp, cw, wh + 2 * cw), (xi, cx + ww / 2 + cw / 2, sill + wh / 2), m, 'trim', 0.004)
+        box('win_cas_l', (dp, cw, wh + cw), (xi, cx - ww / 2 - cw / 2, sill + (wh + cw) / 2), m, 'trim', 0.004)
+        box('win_cas_r', (dp, cw, wh + cw), (xi, cx + ww / 2 + cw / 2, sill + (wh + cw) / 2), m, 'trim', 0.004)
         box('win_cas_t', (dp + 0.01, ww + 2 * cw + 0.04, cw + 0.02), (xi, cx, sill + wh + cw / 2 + 0.01), m, 'trim', 0.004)
         box('win_sill', (0.07, ww + 2 * cw + 0.08, 0.03), (x + sgn * 0.035, cx, sill - 0.015), m, 'trim', 0.006)
         box('win_apron', (dp, ww + 2 * cw, 0.08), (xi, cx, sill - 0.07), m, 'trim', 0.004)
         xo = x - sgn * T / 2
         box('win_jamb_l', (T, 0.02, wh), (xo, cx - ww / 2 + 0.01, sill + wh / 2), m, 'trim')
         box('win_jamb_r', (T, 0.02, wh), (xo, cx + ww / 2 - 0.01, sill + wh / 2), m, 'trim')
-        box('win_jamb_t', (T, ww, 0.02), (xo, cx, sill + wh - 0.01), m, 'trim')
-        box('win_stool', (T, ww, 0.02), (xo, cx, sill + 0.01), m, 'trim')
+        box('win_jamb_t', (T, ww - 0.04, 0.02), (xo, cx, sill + wh - 0.01), m, 'trim')
+        box('win_stool', (T, ww - 0.04, 0.02), (xo, cx, sill + 0.01), m, 'trim')
         sx = x - sgn * T * 0.55
         f = 0.045
-        box('sash_mid', (0.05, ww, 0.05), (sx, cx, sill + wh / 2), m, 'trim')
+        box('sash_mid', (0.05, ww - 2 * f, 0.05), (sx, cx, sill + wh / 2), m, 'trim')
         box('sash_l', (0.04, f, wh), (sx, cx - ww / 2 + f / 2, sill + wh / 2), m, 'trim')
         box('sash_r', (0.04, f, wh), (sx, cx + ww / 2 - f / 2, sill + wh / 2), m, 'trim')
-        box('sash_t', (0.04, ww, f), (sx, cx, sill + wh - f / 2), m, 'trim')
-        box('sash_b', (0.04, ww, f), (sx, cx, sill + f / 2), m, 'trim')
+        box('sash_t', (0.04, ww - 2 * f, f), (sx, cx, sill + wh - f / 2), m, 'trim')
+        box('sash_b', (0.04, ww - 2 * f, f), (sx, cx, sill + f / 2), m, 'trim')
         box('munt_v', (0.03, 0.018, wh), (sx, cx, sill + wh / 2), m, 'trim')
         for j in (1, 3):
-            box('munt_h%d' % j, (0.03, ww, 0.018), (sx, cx, sill + wh * j / 4), m, 'trim')
+            box('munt_h%d' % j, (0.026, ww - 2 * f, 0.018), (sx, cx, sill + wh * j / 4), m, 'trim')
         box('glass', (0.006, ww, wh), (sx - sgn * 0.01, cx, sill + wh / 2), glass())
 
 def door(wall, wall_obj, W, D, cx, dw=0.86, dh=2.05, open_frac=0.0):
@@ -849,9 +849,674 @@ def room_exterior():
     sun((math.radians(50), 0, math.radians(-35)), 3.5, 1.0)
     camera((-3.2, -16.5, 2.0), (0.2, 0, 3.6), lens=28)
 
+# ------------------------------------------------------------ more room kit
+
+def M_CAB(): return mat('cabinet', (0.8, 0.8, 0.79), rough=0.35, spec=0.5)
+def M_BRASS(): return mat('brass', (0.75, 0.6, 0.35), rough=0.25, metal=1.0)
+def M_STEEL(): return mat('steel', (0.7, 0.7, 0.72), rough=0.25, metal=1.0)
+def M_BLACK(): return mat('black_metal', (0.03, 0.03, 0.03), rough=0.35, metal=0.8)
+
+def floor_tile(W, D, color=(0.62, 0.6, 0.57), size=0.6, rough=0.35):
+    m = mat('floor_tile', color, rough=rough, bump=bump_tiles(1.0, size, size))
+    box('floor', (W + 2 * T, D + 2 * T, 0.1), (W / 2, D / 2, -0.05), m)
+
+def door_back(wall_obj, W, D, cx, dw=0.86, dh=2.05):
+    """6-panel door with casing on the back wall."""
+    mt = M_TRIM(); md = mat('door', (0.8, 0.8, 0.79), rough=0.3, spec=0.5); knob = M_BRASS()
+    y = D
+    cut(wall_obj, (dw, 0.6, dh), (cx, y, dh / 2))
+    cw, dp = 0.085, 0.02
+    box('door_cas_l', (cw, dp, dh + cw), (cx - dw / 2 - cw / 2, y - dp / 2, (dh + cw) / 2), mt, 'trim', 0.004)
+    box('door_cas_r', (cw, dp, dh + cw), (cx + dw / 2 + cw / 2, y - dp / 2, (dh + cw) / 2), mt, 'trim', 0.004)
+    box('door_cas_t', (dw + 2 * cw + 0.03, dp + 0.01, cw + 0.015), (cx, y - dp / 2, dh + cw / 2 + 0.008), mt, 'trim', 0.004)
+    box('door_jamb_l', (0.02, T, dh), (cx - dw / 2 + 0.01, y + T / 2, dh / 2), mt, 'trim')
+    box('door_jamb_r', (0.02, T, dh), (cx + dw / 2 - 0.01, y + T / 2, dh / 2), mt, 'trim')
+    box('door_jamb_t', (dw, T, 0.02), (cx, y + T / 2, dh - 0.01), mt, 'trim')
+    box('door_slab', (dw - 0.04, 0.04, dh - 0.02), (cx, y + 0.03, (dh - 0.02) / 2), md, 'doors', 0.003)
+    pw = (dw - 0.04 - 0.3) / 2
+    for i, (z0, ph) in enumerate(((0.12, 0.62), (0.86, 0.62), (1.6, 0.32))):
+        for j in (-1, 1):
+            box('door_panel_%d%d' % (i, j), (pw, 0.012, ph), (cx + j * (pw / 2 + 0.05), y + 0.004, z0 + ph / 2), md, 'doors', 0.01)
+    cyl('door_knob', 0.028, 0.06, (cx + dw / 2 - 0.09, y - 0.02, 0.95), knob, rot=(math.pi / 2, 0, 0))
+
+def _spans(total, gaps):
+    """Intervals of 0..total not covered by gaps [(a, b)]."""
+    out = []; a = 0.0
+    for g0, g1 in sorted(gaps):
+        if g0 > a: out.append((a, g0))
+        a = max(a, g1)
+    if a < total: out.append((a, total))
+    return out
+
+def wainscot(W, D, h=0.95, walls=('back', 'left', 'right'), gaps=None, step=0.55):
+    """Board-and-batten wainscoting (trim): flat panel, battens and a cap rail."""
+    m = M_TRIM(); gaps = gaps or {}
+    for wall in walls:
+        L = W if wall == 'back' else D
+        for a, b in _spans(L, gaps.get(wall, [])):
+            ln = b - a; c = (a + b) / 2
+            n = max(1, int(round(ln / step)))
+            if wall == 'back':
+                box('wn_panel', (ln, 0.012, h), (c, D - 0.006, h / 2), m, 'trim')
+                box('wn_cap', (ln, 0.045, 0.05), (c, D - 0.0225, h + 0.025), m, 'trim', 0.006)
+                box('wn_rail', (ln, 0.022, 0.09), (c, D - 0.011, h - 0.045), m, 'trim', 0.003)
+                for i in range(n + 1):
+                    box('wn_bat', (0.07, 0.015, h - 0.09), (a + ln * i / n, D - 0.0075, (h - 0.09) / 2), m, 'trim', 0.003)
+            else:
+                x = 0 if wall == 'left' else W; s = 1 if wall == 'left' else -1
+                box('wn_panel', (0.012, ln, h), (x + s * 0.006, c, h / 2), m, 'trim')
+                box('wn_cap', (0.045, ln, 0.05), (x + s * 0.0225, c, h + 0.025), m, 'trim', 0.006)
+                box('wn_rail', (0.022, ln, 0.09), (x + s * 0.011, c, h - 0.045), m, 'trim', 0.003)
+                for i in range(n + 1):
+                    box('wn_bat', (0.015, 0.07, h - 0.09), (x + s * 0.0075, a + ln * i / n, (h - 0.09) / 2), m, 'trim', 0.003)
+
+def bed(bx, D, w=1.6, L=2.05, head_h=1.2, frame=(0.5, 0.47, 0.43), linen=(0.9, 0.88, 0.84), throw=(0.42, 0.48, 0.5), pillows=2, name='bed'):
+    """Upholstered bed with the headboard on the back wall."""
+    fr = mat(name + '_frame', frame, rough=0.95, bump=bump_noise(0.25, 200))
+    ln = mat(name + '_linen', linen, rough=0.95, bump=bump_noise(0.35, 90))
+    th = mat(name + '_throw', throw, rough=0.95, bump=bump_noise(0.35, 160))
+    by = D - 0.1 - L / 2
+    box(name + '_head', (w + 0.15, 0.09, head_h), (bx, D - 0.055, head_h / 2), fr, bevel=0.03)
+    box(name + '_frame', (w + 0.1, L + 0.05, 0.3), (bx, by, 0.2), fr, bevel=0.02)
+    box(name + '_mattress', (w, L - 0.05, 0.26), (bx, by, 0.47), ln, bevel=0.06)
+    box(name + '_duvet', (w + 0.06, L * 0.62, 0.07), (bx, by - L * 0.16, 0.61), ln, bevel=0.03)
+    box(name + '_throw', (w + 0.08, 0.6, 0.05), (bx, by - L * 0.3, 0.66), th, bevel=0.02)
+    for i in range(pillows):
+        px = bx + (i - (pillows - 1) / 2) * (w / pillows)
+        o = box(name + '_pillow%d' % i, (w / pillows - 0.12, 0.18, 0.42), (px, D - 0.3, 0.76), ln, bevel=0.07)
+        o.rotation_euler = (math.radians(-15), 0, 0)
+    if pillows > 1:
+        o = box(name + '_accent_pillow', (0.5, 0.14, 0.32), (bx, D - 0.5, 0.72), th, bevel=0.06)
+        o.rotation_euler = (math.radians(-18), 0, 0)
+    return by
+
+def nightstand(nx, D, color=(0.85, 0.84, 0.8), lamp=True, name='ns'):
+    m = mat(name + '_mat', color, rough=0.4)
+    box(name, (0.5, 0.42, 0.5), (nx, D - 0.25, 0.3), m, bevel=0.01)
+    box(name + '_drawer', (0.44, 0.02, 0.18), (nx, D - 0.47, 0.42), m, bevel=0.004)
+    box(name + '_pull', (0.1, 0.02, 0.012), (nx, D - 0.485, 0.42), M_BRASS())
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(name + '_leg', (0.03, 0.03, 0.06), (nx + sx * 0.2, D - 0.25 + sy * 0.16, 0.03), M_BLACK())
+    if lamp:
+        table_lamp(nx, D - 0.25, 0.55)
+
+def base_run(x0, x1, D, n, name='b', counter=None, pulls=True, splash=None, splash_h=0.52):
+    """Lower cabinets along the back wall with shaker fronts and a countertop."""
+    cab = M_CAB(); brass = M_BRASS()
+    counter = counter or mat('counter', (0.15, 0.15, 0.16), rough=0.25, tex=tex_noise_color((0.08, 0.08, 0.09), (0.3, 0.3, 0.32), 80, 2))
+    c = (x0 + x1) / 2; ln = x1 - x0
+    box(name + '_lower', (ln, 0.6, 0.82), (c, D - 0.3, 0.49), cab, 'cabinets', 0.004)
+    box(name + '_toe', (ln, 0.55, 0.08), (c, D - 0.33, 0.04), mat('toe', (0.1, 0.1, 0.1), rough=0.8))
+    box(name + '_top', (ln + 0.02, 0.64, 0.04), (c, D - 0.32, 0.92), counter, bevel=0.005)
+    if splash:
+        box(name + '_splash', (ln, 0.01, splash_h), (c, D - 0.005, 0.94 + splash_h / 2), splash)
+    cw = ln / n
+    for i in range(n):
+        cx = x0 + cw * (i + 0.5)
+        box(name + '_door%d' % i, (cw - 0.02, 0.02, 0.6), (cx, D - 0.61, 0.42), cab, 'cabinets', 0.004)
+        box(name + '_dfr%d' % i, (cw - 0.16, 0.008, 0.46), (cx, D - 0.612, 0.42), cab, 'cabinets')
+        box(name + '_draw%d' % i, (cw - 0.02, 0.02, 0.16), (cx, D - 0.61, 0.82), cab, 'cabinets', 0.004)
+        if pulls:
+            box(name + '_pull%d' % i, (0.12, 0.02, 0.012), (cx, D - 0.63, 0.82), brass)
+            box(name + '_knob%d' % i, (0.012, 0.02, 0.1), (cx + cw / 2 - 0.06, D - 0.63, 0.62), brass)
+
+def upper_run(x0, x1, D, n, z=1.85, h=0.78, name='u', top=2.265):
+    cab = M_CAB(); brass = M_BRASS()
+    c = (x0 + x1) / 2; ln = x1 - x0
+    box(name + '_upper', (ln, 0.35, h), (c, D - 0.175, z), cab, 'cabinets', 0.004)
+    for i in range(n):
+        ux = x0 + ln * (i + 0.5) / n
+        box(name + '_udoor', (ln / n - 0.02, 0.02, h - 0.04), (ux, D - 0.36, z), cab, 'cabinets', 0.004)
+        box(name + '_ufr', (ln / n - 0.16, 0.008, h - 0.2), (ux, D - 0.362, z), cab, 'cabinets')
+        box(name + '_uknob', (0.012, 0.02, 0.1), (ux + (ln / n) / 2 - 0.06, D - 0.38, z - h / 2 + 0.12), brass)
+    box(name + '_ucrown', (ln + 0.04, 0.39, 0.05), (c, D - 0.19, z + h / 2 + 0.025), cab, 'cabinets', 0.006)
+
+def stool(x, y, h=0.66, seat=(0.55, 0.4, 0.28)):
+    wood = mat('stool_seat', seat, rough=0.5, tex=tex_noise_color(tuple(v * 0.8 for v in seat), seat, 6, 8))
+    cyl('stool_seat', 0.17, 0.04, (x, y, h), wood, bevel=0.008)
+    for a in range(4):
+        ang = a * math.pi / 2 + math.pi / 4
+        o = cyl('stool_leg', 0.011, h, (x + 0.14 * math.cos(ang), y + 0.14 * math.sin(ang), h / 2), M_BLACK(), verts=12)
+        o.rotation_euler = (math.radians(6) * math.sin(ang), -math.radians(6) * math.cos(ang), 0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.17, minor_radius=0.008, location=(x, y, 0.22))
+    obj_set(bpy.context.object, M_BLACK(), 'none', smooth=True)
+
+def pendant(x, y, H, drop=0.9, r=0.16, color=(0.05, 0.05, 0.05), energy=20):
+    sh = mat('pendant_%d' % int(color[0] * 100), color, rough=0.4, metal=0.6)
+    cyl('pend_cord', 0.004, drop, (x, y, H - drop / 2), M_BLACK(), verts=8)
+    bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=0.04, depth=r * 1.1, location=(x, y, H - drop - r * 0.5), vertices=48)
+    obj_set(bpy.context.object, sh, 'none', smooth=True)
+    point((x, y, H - drop - r * 0.9), energy, 0.05)
+
+def books(x0, x1, y, z, depth=0.2, seed=1):
+    random.seed(seed)
+    cols = ((0.55, 0.45, 0.35), (0.25, 0.3, 0.33), (0.8, 0.78, 0.72), (0.45, 0.2, 0.16), (0.2, 0.28, 0.22), (0.7, 0.6, 0.4), (0.12, 0.13, 0.16))
+    x = x0
+    while x < x1 - 0.03:
+        w = random.uniform(0.022, 0.05); h = random.uniform(0.2, 0.28)
+        ci = random.randrange(len(cols))
+        box('book', (w, depth * random.uniform(0.75, 0.95), h), (x + w / 2, y, z + h / 2), mat('bk%d' % ci, cols[ci], rough=0.8), bevel=0.002)
+        x += w + 0.002
+
+def builtin(x0, x1, D, H, name='bi', seed=3, top=None):
+    """Built-in bookcase on the back wall (cabinets): closed base + open shelves with books."""
+    cab = M_CAB(); top = top or H - 0.08
+    c = (x0 + x1) / 2; ln = x1 - x0
+    box(name + '_base', (ln, 0.45, 0.8), (c, D - 0.225, 0.4), cab, 'cabinets', 0.004)
+    n = max(1, int(round(ln / 0.5)))
+    for i in range(n):
+        dx = x0 + ln * (i + 0.5) / n
+        box(name + '_bdoor', (ln / n - 0.02, 0.02, 0.7), (dx, D - 0.46, 0.42), cab, 'cabinets', 0.004)
+        box(name + '_bfr', (ln / n - 0.16, 0.008, 0.54), (dx, D - 0.462, 0.42), cab, 'cabinets')
+        box(name + '_bknob', (0.012, 0.02, 0.08), (dx + (ln / n) / 2 - 0.05, D - 0.48, 0.66), M_BRASS())
+    box(name + '_ctop', (ln + 0.02, 0.48, 0.035), (c, D - 0.24, 0.8175), cab, 'cabinets', 0.005)
+    box(name + '_backp', (ln, 0.012, top - 0.83), (c, D - 0.006, (top + 0.83) / 2), cab, 'cabinets')
+    for sx in (x0 + 0.02, x1 - 0.02):
+        box(name + '_side', (0.04, 0.3, top - 0.83), (sx, D - 0.15, (top + 0.83) / 2), cab, 'cabinets', 0.003)
+    if ln > 1.3:
+        box(name + '_mid', (0.03, 0.29, top - 0.83), (c, D - 0.15, (top + 0.83) / 2), cab, 'cabinets')
+    box(name + '_head', (ln + 0.06, 0.34, 0.09), (c, D - 0.17, top + 0.045), cab, 'cabinets', 0.006)
+    k = 3; zs = [0.835 + (top - 0.835) * j / (k + 1) for j in range(1, k + 1)]
+    for z in zs:
+        box(name + '_shelf', (ln - 0.06, 0.28, 0.03), (c, D - 0.15, z), cab, 'cabinets', 0.002)
+    bays = [(x0 + 0.05, c - 0.02), (c + 0.02, x1 - 0.05)] if ln > 1.3 else [(x0 + 0.05, x1 - 0.05)]
+    random.seed(seed)
+    pot = mat('pot', (0.85, 0.83, 0.78), rough=0.5); dk = mat('decor_dark', (0.18, 0.2, 0.2), rough=0.5)
+    for bi_, (a, b) in enumerate(bays):
+        for zi, z in enumerate([0.835] + zs):
+            zz = z + (0.0175 if zi == 0 else 0.015)
+            r = (bi_ * 3 + zi + seed) % 4
+            if r == 0:
+                books(a, a + (b - a) * 0.55, D - 0.15, zz, seed=seed * 7 + zi + bi_)
+                sphere('decor', 0.07, (b - 0.14, D - 0.15, zz + 0.07), pot)
+            elif r == 1:
+                books(a + (b - a) * 0.35, b, D - 0.15, zz, seed=seed * 5 + zi + bi_)
+                cyl('decor', 0.05, 0.2, (a + 0.1, D - 0.15, zz + 0.1), dk)
+            elif r == 2:
+                books(a, b, D - 0.15, zz, seed=seed * 3 + zi + bi_)
+            else:
+                box('decor_box', (0.26, 0.2, 0.12), (a + 0.16, D - 0.15, zz + 0.06), mat('decor_box', (0.6, 0.5, 0.38), rough=0.8), bevel=0.01)
+                cyl('decor_v', 0.06, 0.24, (b - 0.14, D - 0.15, zz + 0.12), pot, bevel=0.01)
+
+def fireplace(wall_obj, cx, D, w=1.35):
+    """Fireplace on the back wall: stone surround, firebox, painted mantel (trim)."""
+    m = M_TRIM()
+    stone = mat('fp_stone', (0.72, 0.71, 0.69), rough=0.3, tex=tex_noise_color((0.6, 0.6, 0.59), (0.82, 0.81, 0.79), 5, 10))
+    black = mat('fp_black', (0.012, 0.012, 0.012), rough=0.9)
+    ow, oh = 0.82, 0.72
+    cut(wall_obj, (ow, 0.6, oh), (cx, D, oh / 2))
+    box('fp_back', (ow + 0.1, 0.03, oh + 0.1), (cx, D + 0.4, oh / 2), black)
+    for sx in (-1, 1):
+        box('fp_side', (0.03, 0.42, oh + 0.1), (cx + sx * (ow / 2 + 0.015), D + 0.2, oh / 2), black)
+    box('fp_roof', (ow + 0.1, 0.42, 0.03), (cx, D + 0.2, oh + 0.015), black)
+    box('fp_floor', (ow + 0.1, 0.42, 0.03), (cx, D + 0.2, 0.0), black)
+    sw = (w - ow) / 2
+    for sx in (-1, 1):
+        box('fp_stone_side', (sw, 0.035, oh + 0.26), (cx + sx * (ow / 2 + sw / 2), D - 0.0175, (oh + 0.26) / 2), stone)
+    box('fp_stone_top', (ow, 0.035, 0.26), (cx, D - 0.0175, oh + 0.13), stone)
+    box('fp_hearth', (w + 0.5, 0.5, 0.05), (cx, D - 0.25, 0.025), stone, bevel=0.006)
+    mh = oh + 0.26
+    for sx in (-1, 1):
+        box('fp_pilaster', (0.17, 0.07, mh), (cx + sx * (w / 2 + 0.085), D - 0.035, mh / 2), m, 'trim', 0.006)
+        box('fp_plinth', (0.2, 0.09, 0.14), (cx + sx * (w / 2 + 0.085), D - 0.045, 0.12), m, 'trim', 0.006)
+    box('fp_header', (w + 0.34, 0.08, 0.24), (cx, D - 0.04, mh + 0.12), m, 'trim', 0.006)
+    box('fp_bed', (w + 0.42, 0.13, 0.05), (cx, D - 0.065, mh + 0.265), m, 'trim', 0.01)
+    box('fp_shelf', (w + 0.56, 0.22, 0.045), (cx, D - 0.11, mh + 0.31), m, 'trim', 0.008)
+    log = mat('log', (0.22, 0.15, 0.1), rough=0.9, bump=bump_noise(0.6, 30))
+    for i, dy in enumerate((0.12, 0.24)):
+        cyl('fp_log', 0.05, 0.5, (cx, D + dy, 0.1 + i * 0.07), log, verts=12, rot=(0, math.pi / 2, 0.15 * (1 - 2 * i)))
+    return mh + 0.33
+
+def console(x, y, w=1.1, d=0.34, h=0.8, along='y'):
+    wood = mat('console_wood', (0.3, 0.2, 0.12), rough=0.4, tex=tex_noise_color((0.24, 0.15, 0.09), (0.36, 0.24, 0.14), 6, 8))
+    sx, sy = (d, w) if along == 'y' else (w, d)
+    box('console_top', (sx, sy, 0.04), (x, y, h), wood, bevel=0.006)
+    box('console_shelf', (sx - 0.06, sy - 0.08, 0.025), (x, y, 0.2), wood, bevel=0.004)
+    for ax in (-1, 1):
+        for ay in (-1, 1):
+            box('console_leg', (0.04, 0.04, h), (x + ax * (sx / 2 - 0.03), y + ay * (sy / 2 - 0.03), h / 2), wood)
+
+def mirror(wall, W, D, c, z, w, h, frame_col=(0.75, 0.6, 0.35), metal=1.0):
+    fr = mat('mirror_frame_%d' % int(frame_col[0] * 100), frame_col, rough=0.3, metal=metal)
+    gl = mat('mirror_glass', (0.9, 0.9, 0.9), rough=0.02, metal=1.0)
+    if wall == 'back':
+        box('mirror_frame', (w, 0.03, h), (c, D - 0.02, z), fr, bevel=0.006)
+        box('mirror', (w - 0.06, 0.03, h - 0.06), (c, D - 0.024, z), gl)
+    else:
+        x = 0.02 if wall == 'left' else W - 0.02; s = 1 if wall == 'left' else -1
+        box('mirror_frame', (0.03, w, h), (x, c, z), fr, bevel=0.006)
+        box('mirror', (0.03, w - 0.06, h - 0.06), (x + s * 0.004, c, z), gl)
+
+def flush_light(x, y, H, energy=60):
+    cyl('fl_ring', 0.16, 0.05, (x, y, H - 0.025), M_TRIM(), 'none')
+    cyl('fl_glass', 0.14, 0.03, (x, y, H - 0.06), mat('fl_glow', (1, 0.95, 0.85), rough=0.5, emit=((1, 0.93, 0.8), 6)))
+    point((x, y, H - 0.2), energy, 0.12)
+
+# -------------------------------------------------------------- more rooms
+
+def room_primary():
+    """Primary suite: tall headboard between two windows, bench, accent wall behind the bed."""
+    W, D, H = 5.6, 5.0, 2.7
+    world_hdri('forest_slope.hdr', 1.1, 190)
+    p = shell(W, D, H, {'back': 'accent'})
+    floor_wood(W, D, tint=(0.7, 0.6, 0.5))
+    bx = W / 2
+    for cx in (0.85, W - 0.85):
+        window('back', p['back'], W, D, cx, 0.8, 0.85, 1.5)
+    door('right', p['right'], W, D, 1.7)
+    baseboards(W, D); crown(W, D, H)
+    by = bed(bx, D, w=1.95, L=2.1, head_h=1.45, frame=(0.62, 0.58, 0.52), linen=(0.93, 0.92, 0.89), throw=(0.3, 0.36, 0.42), pillows=2, name='kbed')
+    for s in (-1, 1):
+        nightstand(bx + s * 1.42, D, color=(0.3, 0.21, 0.14), name='ns%d' % (s + 1))
+    rug(bx, by - 0.5, 3.4, 2.6, ((0.82, 0.8, 0.75), (0.62, 0.6, 0.56), (0.82, 0.8, 0.75)))
+    bench = mat('bench_fabric', (0.78, 0.74, 0.66), rough=0.95, bump=bump_noise(0.25, 200))
+    box('bench', (1.5, 0.42, 0.14), (bx, by - 1.35, 0.42), bench, bevel=0.04)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box('bench_leg', (0.035, 0.035, 0.36), (bx + sx * 0.68, by - 1.35 + sy * 0.16, 0.18), M_BLACK())
+    art('back', W, D, bx, 2.0, 1.3, 0.5, ((0.6, 0.62, 0.6), (0.88, 0.84, 0.76)))
+    glb('SheenChair.glb', (1.25, 2.0, 0), -math.pi / 2 - 0.6)
+    floor_lamp(0.45, 2.8, 1.55)
+    glb('DiffuseTransmissionPlant.glb', (5.05, 0.6, 0), 1.0, 1.3)
+    sun((math.radians(55), 0, math.radians(160)), 5.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 2.6, 45)
+    camera((4.95, 0.4, 1.45), (2.1, D, 0.95), lens=19)
+
+def room_kids():
+    """Kids / guest room: twin bed, desk, board-and-batten wainscot."""
+    W, D, H = 4.2, 4.2, 2.6
+    world_hdri('forest_slope.hdr', 1.1, 175)
+    p = shell(W, D, H)
+    floor_wood(W, D, tint=(0.9, 0.8, 0.66))
+    window('back', p['back'], W, D, 2.75, 1.12, 1.2, 1.2)
+    door('right', p['right'], W, D, 1.2)
+    crown(W, D, H)
+    wainscot(W, D, 1.0, walls=('back', 'left'))
+    baseboards(W, D, skip=('back', 'left'))
+    by = bed(1.0, D, w=1.0, L=2.0, head_h=1.1, frame=(0.86, 0.85, 0.82), linen=(0.92, 0.91, 0.88), throw=(0.2, 0.33, 0.45), pillows=1, name='twin')
+    nightstand(1.9, D, color=(0.86, 0.85, 0.82), name='nsk')
+    rug(2.1, 2.0, 2.2, 1.7, ((0.3, 0.42, 0.5), (0.85, 0.82, 0.74), (0.3, 0.42, 0.5)))
+    # desk under the window
+    wood = mat('desk_wood', (0.62, 0.48, 0.32), rough=0.45, tex=tex_noise_color((0.52, 0.4, 0.26), (0.68, 0.54, 0.38), 5, 8))
+    white = mat('desk_white', (0.9, 0.9, 0.88), rough=0.4)
+    dx = 3.3
+    box('desk_top', (1.3, 0.6, 0.035), (dx, D - 0.34, 0.75), wood, bevel=0.005)
+    box('desk_drawers', (0.4, 0.55, 0.72), (dx + 0.44, D - 0.34, 0.36), white, bevel=0.005)
+    for i in range(3):
+        box('desk_draw', (0.36, 0.015, 0.2), (dx + 0.44, D - 0.622, 0.14 + i * 0.23), white, bevel=0.004)
+        box('desk_pull', (0.1, 0.015, 0.012), (dx + 0.44, D - 0.635, 0.14 + i * 0.23), M_BLACK())
+    for sy in (-1, 1):
+        box('desk_leg', (0.04, 0.04, 0.73), (dx - 0.6, D - 0.34 + sy * 0.25, 0.365), white)
+    glb('ChairDamaskPurplegold.glb', (dx - 0.15, D - 1.0, 0), 0.25)
+    table_lamp(dx + 0.42, D - 0.25, 0.77)
+    # wall shelves with books above the bed side
+    sh = mat('shelf_wood', (0.62, 0.48, 0.32), rough=0.45)
+    for k, z in enumerate((1.45, 1.85)):
+        box('wshelf', (0.24, 1.1, 0.03), (0.12, 2.3, z), sh, bevel=0.004)
+    random.seed(5)
+    cols = ((0.75, 0.3, 0.25), (0.2, 0.4, 0.55), (0.85, 0.7, 0.3), (0.3, 0.5, 0.35), (0.85, 0.82, 0.76))
+    for z in (1.465, 1.865):
+        y = 1.85
+        while y < 2.6:
+            t = random.uniform(0.025, 0.05); h = random.uniform(0.18, 0.26); ci = random.randrange(5)
+            box('kbook', (0.17, t, h), (0.11, y, z + h / 2), mat('kb%d' % ci, cols[ci], rough=0.8), bevel=0.002)
+            y += t + 0.003
+    art('back', W, D, 1.0, 1.75, 0.6, 0.6, ((0.3, 0.45, 0.55), (0.9, 0.82, 0.6)))
+    glb('SpecularSilkPouf.glb', (2.5, 1.55, 0), 0.4, 0.9)
+    sun((math.radians(52), 0, math.radians(165)), 5.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 2.0, 38)
+    camera((3.85, 0.35, 1.45), (1.5, D, 0.95), lens=18)
+
+def room_kitchen2():
+    """Kitchen with island: full cabinet run with range and hood, island with stools, pendants."""
+    W, D, H = 5.8, 5.0, 2.7
+    world_hdri('forest_slope.hdr', 1.1, 250)
+    p = shell(W, D, H)
+    box('floor', (W + 2 * T, D + 2 * T, 0.1), (W / 2, D / 2, -0.05), M_HARDWOOD(tint=(0.92, 0.84, 0.72)))
+    window('left', p['left'], W, D, 2.6, 0.95, 1.5, 1.3)
+    baseboards(W, D, skip=('back',)); crown(W, D, H)
+    quartz = mat('counter', (0.86, 0.85, 0.83), rough=0.2, tex=tex_noise_color((0.8, 0.79, 0.77), (0.92, 0.91, 0.9), 3, 12))
+    splash = mat('backsplash', (0.9, 0.9, 0.88), rough=0.12, bump=bump_tiles(1.0, 0.15, 0.075))
+    steel = M_STEEL()
+    rx = 2.45                         # range center
+    base_run(0.0, rx - 0.39, D, 4, 'bl', quartz, splash=splash)
+    base_run(rx + 0.39, 4.75, D, 4, 'br', quartz, splash=splash)
+    box('splash_range', (0.78, 0.01, 0.75), (rx, D - 0.005, 1.3), splash)
+    upper_run(0.0, rx - 0.5, D, 4, name='ul')
+    upper_run(rx + 0.5, 4.75, D, 4, name='ur')
+    box('range', (0.76, 0.62, 0.9), (rx, D - 0.31, 0.45), steel, bevel=0.005)
+    box('range_door', (0.7, 0.02, 0.5), (rx, D - 0.625, 0.4), mat('glass_black', (0.02, 0.02, 0.02), rough=0.05))
+    box('range_handle', (0.6, 0.03, 0.025), (rx, D - 0.65, 0.72), steel)
+    box('cooktop', (0.74, 0.58, 0.012), (rx, D - 0.31, 0.906), mat('glass_black', (0.02, 0.02, 0.02), rough=0.05))
+    for kx in (-0.24, -0.08, 0.08, 0.24):
+        cyl('range_knob', 0.02, 0.03, (rx + kx, D - 0.635, 0.84), steel, rot=(math.pi / 2, 0, 0), verts=16)
+    # wood hood
+    hoodm = M_CAB()
+    box('hood_body', (0.98, 0.5, 0.5), (rx, D - 0.25, 1.75), hoodm, 'cabinets', 0.01)
+    box('hood_top', (0.7, 0.4, 0.6), (rx, D - 0.2, 2.3), hoodm, 'cabinets', 0.01)
+    box('hood_band', (1.0, 0.52, 0.07), (rx, D - 0.26, 1.53), mat('hood_wood', (0.45, 0.32, 0.2), rough=0.45), bevel=0.006)
+    # fridge with panel surround on the right
+    box('fridge_side', (0.05, 0.68, 2.25), (4.775, D - 0.34, 1.125), M_CAB(), 'cabinets', 0.003)
+    box('fridge', (0.92, 0.7, 1.8), (5.28, D - 0.36, 0.9), steel, bevel=0.008)
+    box('fridge_gap', (0.92, 0.012, 0.012), (5.28, D - 0.712, 0.72), mat('toe', (0.1, 0.1, 0.1), rough=0.8))
+    box('fridge_split', (0.012, 0.012, 1.06), (5.28, D - 0.712, 1.26), mat('toe', (0.1, 0.1, 0.1), rough=0.8))
+    for hx in (-0.05, 0.05):
+        box('fridge_handle', (0.022, 0.04, 0.7), (5.28 + hx, D - 0.735, 1.25), steel, bevel=0.004)
+    box('fridge_handle2', (0.6, 0.04, 0.022), (5.28, D - 0.735, 0.62), steel, bevel=0.004)
+    box('fridge_top', (0.98, 0.6, 0.42), (5.28, D - 0.3, 2.04), M_CAB(), 'cabinets', 0.004)
+    for fx in (-0.235, 0.235):
+        box('fridge_top_door', (0.45, 0.02, 0.38), (5.28 + fx, D - 0.61, 2.04), M_CAB(), 'cabinets', 0.004)
+    # sink under nothing special: place at left run
+    box('sink', (0.7, 0.42, 0.02), (1.05, D - 0.34, 0.935), steel)
+    cyl('faucet', 0.014, 0.34, (1.05, D - 0.1, 1.11), steel)
+    box('faucet_spout', (0.02, 0.2, 0.02), (1.05, D - 0.19, 1.27), steel)
+    # island
+    ix, iy, iw, idp = 2.55, 2.35, 2.3, 0.95
+    cab = M_CAB()
+    box('island', (iw, idp - 0.3, 0.86), (ix, iy + 0.15, 0.47), cab, 'cabinets', 0.004)
+    box('island_toe', (iw - 0.1, idp - 0.4, 0.06), (ix, iy + 0.15, 0.03), mat('toe', (0.1, 0.1, 0.1), rough=0.8))
+    for i in range(4):
+        px = ix - iw / 2 + iw * (i + 0.5) / 4
+        box('island_panel', (iw / 4 - 0.1, 0.012, 0.62), (px, iy - 0.18 - 0.004, 0.47), cab, 'cabinets', 0.006)
+    for sx in (-1, 1):
+        box('island_end', (0.012, idp - 0.46, 0.62), (ix + sx * (iw / 2 + 0.004), iy + 0.15, 0.47), cab, 'cabinets', 0.006)
+    box('island_top', (iw + 0.12, idp + 0.08, 0.05), (ix, iy, 0.925), quartz, bevel=0.008)
+    for i in range(3):
+        stool(ix - 0.72 + i * 0.72, iy - 0.42)
+    for dxp in (-0.6, 0.6):
+        pendant(ix + dxp, iy, H, 0.85, 0.17, (0.75, 0.6, 0.35), 22)
+    glb('GlassVaseFlowers.glb', (ix + 0.55, iy + 0.05, 0.95), 0, 1.3)
+    bowl = mat('bowl_wood', (0.45, 0.3, 0.18), rough=0.5)
+    cyl('bowl', 0.16, 0.07, (ix - 0.5, iy + 0.05, 0.985), bowl, bevel=0.01)
+    for k in range(5):
+        sphere('fruit', 0.04, (ix - 0.5 + 0.07 * math.cos(k * 1.3), iy + 0.05 + 0.07 * math.sin(k * 1.3), 1.04), mat('lemon', (0.85, 0.7, 0.12), rough=0.5))
+    glb('DiffuseTransmissionPlant.glb', (0.45, 0.6, 0), 0.4, 1.3)
+    sun((math.radians(50), 0, math.radians(-75)), 5.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 2.8, 60)
+    camera((5.3, 0.35, 1.5), (2.0, D, 1.0), lens=19)
+
+def room_bathroom():
+    """Bathroom: double vanity (cabinets), framed mirrors, freestanding tub, wainscot."""
+    W, D, H = 3.6, 3.4, 2.55
+    world_hdri('forest_slope.hdr', 0.9, 100)
+    p = shell(W, D, H)
+    floor_tile(W, D, (0.3, 0.31, 0.33), 0.3, rough=0.3)
+    window('left', p['left'], W, D, 1.75, 1.2, 0.9, 1.0)
+    door('right', p['right'], W, D, 1.05, dw=0.76)
+    crown(W, D, H)
+    baseboards(W, D, skip=('back',))
+    marble = mat('counter', (0.9, 0.9, 0.89), rough=0.15, tex=tex_noise_color((0.82, 0.82, 0.82), (0.96, 0.96, 0.95), 2.5, 12))
+    vx0, vx1 = 1.2, W - 0.15
+    base_run(vx0, vx1, D, 4, 'van', marble)
+    box('van_splash', (vx1 - vx0, 0.02, 0.1), ((vx0 + vx1) / 2, D - 0.01, 0.99), marble)
+    box('van_end', (0.012, 0.56, 0.74), (vx0 - 0.004, D - 0.3, 0.49), M_CAB(), 'cabinets', 0.006)
+    white = mat('porcelain', (0.93, 0.93, 0.92), rough=0.08)
+    brass = M_BRASS()
+    for sx in (vx0 + 0.58, vx1 - 0.58):
+        box('basin', (0.5, 0.36, 0.015), (sx, D - 0.33, 0.942), white, bevel=0.006)
+        sphere('basin_bowl', 0.2, (sx, D - 0.33, 0.955), mat('basin_in', (0.8, 0.8, 0.8), rough=0.1), scale=(1.1, 0.8, 0.12))
+        cyl('bfaucet', 0.013, 0.2, (sx, D - 0.1, 1.04), brass)
+        box('bfaucet_sp', (0.02, 0.13, 0.02), (sx, D - 0.16, 1.14), brass)
+        for hx in (-0.09, 0.09):
+            cyl('bhandle', 0.012, 0.06, (sx + hx, D - 0.1, 0.97), brass, verts=12)
+        mirror('back', W, D, sx, 1.62, 0.66, 0.95, (0.75, 0.6, 0.35))
+        cyl('sconce_arm', 0.008, 0.08, (sx, D - 0.04, 2.25), brass, rot=(math.pi / 2, 0, 0), verts=8)
+        cyl('sconce', 0.035, 0.34, (sx, D - 0.1, 2.25), mat('sconce_glass', (1, 0.96, 0.9), rough=0.4, emit=((1, 0.92, 0.8), 2.5)), rot=(0, math.pi / 2, 0), verts=24)
+        point((sx, D - 0.25, 2.2), 6, 0.08)
+    # tub along the left wall
+    tubm = mat('tub', (0.94, 0.94, 0.93), rough=0.12)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(0.52, D - 0.95, 0.42), segments=64, ring_count=32)
+    tub = bpy.context.object; tub.scale = (0.4, 0.86, 0.56); bpy.ops.object.transform_apply(scale=True)
+    cut(tub, (2, 3, 1), (0.52, D - 0.95, 0.62 + 0.5))
+    cut(tub, (2, 3, 1), (0.52, D - 0.95, -0.5 + 0.02))
+    sol = tub.modifiers.new('solid', 'SOLIDIFY'); sol.thickness = 0.045; sol.offset = -1
+    obj_set(tub, tubm, 'none', smooth=True)
+    box('tub_base', (0.5, 1.2, 0.04), (0.52, D - 0.95, 0.04), tubm, bevel=0.015)
+    cyl('tub_filler', 0.016, 0.95, (0.16, D - 0.3, 0.475), brass)
+    box('tub_spout', (0.18, 0.025, 0.025), (0.25, D - 0.3, 0.94), brass)
+    # towels, stool, mat, plant
+    towel = mat('towel', (0.86, 0.84, 0.8), rough=1.0, bump=bump_noise(0.5, 300))
+    cyl('towel_bar', 0.01, 0.6, (W - 0.07, 2.25, 1.15), brass, rot=(math.pi / 2, 0, 0), verts=12)
+    box('towel1', (0.05, 0.36, 0.55), (W - 0.07, 2.25, 0.9), towel, bevel=0.015)
+    st = mat('teak', (0.5, 0.36, 0.22), rough=0.5, tex=tex_noise_color((0.42, 0.3, 0.18), (0.56, 0.42, 0.26), 6, 8))
+    box('stool_top', (0.36, 0.36, 0.035), (1.25, 1.6, 0.44), st, bevel=0.006)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box('stool_leg', (0.03, 0.03, 0.43), (1.25 + sx * 0.15, 1.6 + sy * 0.15, 0.215), st)
+    box('stool_towel', (0.28, 0.2, 0.07), (1.25, 1.6, 0.495), towel, bevel=0.02)
+    box('bath_mat', (0.6, 0.9, 0.014), (1.3, D - 1.0, 0.007), mat('bath_mat', (0.82, 0.8, 0.76), rough=1.0, bump=bump_noise(0.6, 400)), bevel=0.005)
+    glb('GlassVaseFlowers.glb', ((vx0 + vx1) / 2, D - 0.2, 0.94), 0, 1.0)
+    wainscot(W, D, 1.0, walls=('left',), gaps={'left': []})
+    sun((math.radians(50), 0, math.radians(-80)), 4.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 1.8, 20)
+    camera((3.3, 0.3, 1.5), (1.3, D, 0.95), lens=17)
+
+def room_family():
+    """Family room: fireplace with painted mantel, built-ins on both sides, sectional."""
+    W, D, H = 6.4, 5.6, 2.75
+    world_hdri('forest_slope.hdr', 1.1, 120)
+    p = shell(W, D, H)
+    floor_wood(W, D, tint=(0.5, 0.38, 0.3))
+    for cy in (2.0, 4.0):
+        window('left', p['left'], W, D, cy, 0.7, 1.1, 1.6)
+    baseboards(W, D, skip=('back',)); crown(W, D, H)
+    fx = W / 2
+    top = fireplace(p['back'], fx, D, 1.4)
+    builtin(0.25, fx - 1.2, D, H, 'biL', seed=3)
+    builtin(fx + 1.2, W - 0.25, D, H, 'biR', seed=8)
+    box('bb_fp_l', (0.2, 0.018, 0.13), (fx - 1.1, D - 0.009, 0.065), M_TRIM(), 'trim', 0.004)
+    box('bb_fp_r', (0.2, 0.018, 0.13), (fx + 1.1, D - 0.009, 0.065), M_TRIM(), 'trim', 0.004)
+    art('back', W, D, fx, top + 0.6, 1.15, 0.85, ((0.35, 0.42, 0.42), (0.82, 0.76, 0.64)))
+    for i, dx in enumerate((-0.6, 0.62)):
+        cyl('mantel_candle%d' % i, 0.035, 0.22 + i * 0.08, (fx + dx, D - 0.11, top + 0.12 + i * 0.04), mat('pot', (0.85, 0.83, 0.78), rough=0.5), bevel=0.005)
+    rug(fx, D - 2.75, 3.8, 2.8, ((0.78, 0.74, 0.66), (0.36, 0.4, 0.46), (0.78, 0.74, 0.66)))
+    sofa(fx, D - 4.05, w=2.6, d=1.0, color=(0.62, 0.6, 0.56), facing='+y', name='sofaA')
+    glb('GlamVelvetSofa.glb', (fx - 2.25, D - 2.6, 0), math.pi / 2)
+    coffee_table(fx, D - 2.7, 0.55)
+    glb('SheenChair.glb', (fx + 2.2, D - 2.3, 0), math.pi + 0.55)
+    floor_lamp(0.4, 3.0, 1.55)
+    glb('DiffuseTransmissionPlant.glb', (0.5, 0.6, 0), 0.4, 1.5)
+    sun((math.radians(48), 0, math.radians(-70)), 5.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 3.0, 60)
+    camera((5.85, 0.4, 1.5), (2.5, D, 1.0), lens=19)
+
+def room_office():
+    """Home office: built-in bookcase wall (cabinets), desk, window."""
+    W, D, H = 4.2, 4.2, 2.65
+    world_hdri('forest_slope.hdr', 1.1, 100)
+    p = shell(W, D, H)
+    floor_wood(W, D, tint=(0.6, 0.47, 0.37))
+    window('left', p['left'], W, D, 2.3, 0.8, 1.3, 1.5)
+    door('right', p['right'], W, D, 1.25)
+    baseboards(W, D, skip=('back',)); crown(W, D, H)
+    builtin(0.15, W / 2 - 0.01, D, H, 'offL', seed=4)
+    builtin(W / 2 + 0.01, W - 0.15, D, H, 'offR', seed=9)
+    wood = mat('desk_walnut', (0.32, 0.21, 0.13), rough=0.4, tex=tex_noise_color((0.25, 0.16, 0.09), (0.38, 0.26, 0.16), 5, 8))
+    dx, dy = 2.0, 2.35
+    box('desk_top', (1.7, 0.78, 0.045), (dx, dy, 0.75), wood, bevel=0.006)
+    for sx in (-1, 1):
+        box('desk_side', (0.045, 0.7, 0.73), (dx + sx * 0.8, dy, 0.365), wood, bevel=0.004)
+    box('desk_modesty', (1.56, 0.03, 0.42), (dx, dy - 0.3, 0.5), wood)
+    glb('ChairDamaskPurplegold.glb', (dx, dy + 0.85, 0), math.pi)
+    # laptop + lamp + books
+    alu = mat('alu', (0.6, 0.6, 0.62), rough=0.3, metal=1.0)
+    box('laptop_base', (0.34, 0.24, 0.014), (dx - 0.1, dy + 0.05, 0.78), alu, bevel=0.003)
+    o = box('laptop_lid', (0.34, 0.012, 0.23), (dx - 0.1, dy - 0.09, 0.89), alu, bevel=0.003); o.rotation_euler = (math.radians(15), 0, 0)
+    table_lamp(dx + 0.6, dy - 0.1, 0.773)
+    b1 = mat('book1', (0.55, 0.45, 0.35), rough=0.8); b2 = mat('book2', (0.25, 0.3, 0.33), rough=0.8)
+    box('dbook1', (0.24, 0.17, 0.03), (dx - 0.58, dy, 0.788), b1, bevel=0.003)
+    box('dbook2', (0.21, 0.15, 0.025), (dx - 0.58, dy, 0.816), b2, bevel=0.003)
+    rug(dx, dy + 0.1, 2.8, 2.1, ((0.6, 0.3, 0.22), (0.22, 0.24, 0.3), (0.78, 0.7, 0.56)))
+    glb('SheenChair.glb', (1.0, 1.4, 0), -math.pi / 2 - 0.7)
+    glb('DiffuseTransmissionPlant.glb', (3.75, 0.5, 0), 1.4, 1.3)
+    sun((math.radians(50), 0, math.radians(-80)), 5.0, 1.0)
+    area((W / 2, D / 2, H - 0.05), 2.0, 40)
+    camera((3.85, 0.35, 1.5), (1.6, D, 1.0), lens=18)
+
+def room_hallway():
+    """Hallway: four doors, board-and-batten wainscot, runner."""
+    W, D, H = 2.3, 6.6, 2.6
+    world_hdri('forest_slope.hdr', 0.6, 0)
+    p = shell(W, D, H)
+    floor_wood(W, D, tint=(0.62, 0.5, 0.4))
+    dw, cas = 0.86, 0.1
+    left_doors, right_doors = (2.4, 5.0), (3.7,)
+    for cy in left_doors:
+        door('left', p['left'], W, D, cy)
+    for cy in right_doors:
+        door('right', p['right'], W, D, cy)
+    door_back(p['back'], W, D, W / 2)
+    crown(W, D, H)
+    g = lambda ys: [(cy - dw / 2 - cas, cy + dw / 2 + cas) for cy in ys]
+    wainscot(W, D, 0.95, walls=('left', 'right', 'back'),
+             gaps={'left': g(left_doors), 'right': g(right_doors), 'back': g((W / 2,))}, step=0.5)
+    # baseboard pieces are part of the wainscot; add the base shoe
+    m = M_TRIM()
+    for a, b in _spans(D, g(left_doors)):
+        box('bb_l', (0.022, b - a, 0.14), (0.017, (a + b) / 2, 0.07), m, 'trim', 0.004)
+    for a, b in _spans(D, g(right_doors)):
+        box('bb_r', (0.022, b - a, 0.14), (W - 0.017, (a + b) / 2, 0.07), m, 'trim', 0.004)
+    for a, b in _spans(W, g((W / 2,))):
+        box('bb_b', (b - a, 0.022, 0.14), ((a + b) / 2, D - 0.017, 0.07), m, 'trim', 0.004)
+    runner = mat('runner', (0.3, 0.36, 0.42), rough=1.0, bump=bump_noise(0.5, 400))
+    runb = mat('runner_b', (0.8, 0.76, 0.68), rough=1.0, bump=bump_noise(0.5, 400))
+    box('runner_border', (1.0, 5.2, 0.012), (W / 2, 3.4, 0.006), runb, bevel=0.004)
+    box('runner', (0.8, 5.0, 0.014), (W / 2, 3.4, 0.007), runner)
+    console(W - 0.2, 1.75, 1.0, 0.3, 0.8, along='y')
+    mirror('right', W, D, 1.75, 1.6, 0.7, 0.9, (0.1, 0.09, 0.08), metal=0.2)
+    table_lamp(W - 0.2, 1.45, 0.82)
+    glb('GlassVaseFlowers.glb', (W - 0.2, 2.05, 0.82), 0, 1.1)
+    art('left', W, D, 3.7, 1.6, 0.6, 0.8, ((0.6, 0.62, 0.58), (0.88, 0.84, 0.76)))
+    for y in (1.6, 3.7, 5.6):
+        flush_light(W / 2, y, H, 22)
+    area((W / 2, 1.0, H - 0.05), 1.2, 9)
+    camera((0.95, 0.25, 1.5), (1.3, D, 1.1), lens=17)
+
+def room_exterior2():
+    """One-story ranch with front porch and garage: siding = walls, trim, front door + shutters = accent."""
+    world_hdri('rooitou_park.hdr', 0.9, 60)
+    grass = M_IMAGE('lawn_ext', 'grasslight-big.jpg', (0.15, 0.15, 0.15), rough=0.95)
+    box('lawn', (90, 90, 0.1), (0, 0, -0.05), grass)
+    HW, HD, H1 = 16.0, 8.0, 2.9
+    siding = mat('siding', (0.8, 0.8, 0.79), rough=0.8, spec=0.3)
+    trim = M_TRIM()
+    accent = mat('front_door', (0.8, 0.8, 0.79), rough=0.3)
+    found = M_IMAGE('foundation', 'brick_diffuse.jpg', (0.8, 0.8, 0.8), rough=0.9, bump_file='brick_bump.jpg', bump=0.4)
+    roofm = mat('roof', (0.045, 0.045, 0.05), rough=0.9, spec=0.2, bump=bump_tiles(3.0, 0.33, 0.2))
+    z0 = 0.4
+    box('foundation', (HW + 0.1, HD + 0.1, z0), (0, 0, z0 / 2), found)
+    box('house_core', (HW, HD, H1), (0, 0, z0 + H1 / 2), siding, 'walls')
+    fy = -HD / 2 - 0.05
+    for i in range(int(H1 / 0.16)):
+        o = box('clap%d' % i, (HW, 0.03, 0.17), (0, -HD / 2 - 0.012, z0 + i * 0.16 + 0.08), siding, 'walls')
+        o.rotation_euler = (math.radians(-6), 0, 0)
+    def gable_roof(x0, x1, y0, y1, zb, rise, name, axis='x', over=0.5):
+        if axis == 'x':
+            v = [(x0 - over, y0 - over, zb), (x1 + over, y0 - over, zb), (x1 + over, y1 + over, zb), (x0 - over, y1 + over, zb),
+                 (x0 - over, (y0 + y1) / 2, zb + rise), (x1 + over, (y0 + y1) / 2, zb + rise)]
+            f = [(0, 1, 5, 4), (3, 4, 5, 2), (0, 4, 3), (1, 2, 5)]
+        else:
+            v = [(x0 - over, y0 - over, zb), (x1 + over, y0 - over, zb), (x1 + over, y1, zb), (x0 - over, y1, zb),
+                 ((x0 + x1) / 2, y0 - over, zb + rise), ((x0 + x1) / 2, y1, zb + rise)]
+            f = [(0, 4, 5, 3), (1, 2, 5, 4)]
+        me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+        ro = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ro)
+        sol = ro.modifiers.new('solid', 'SOLIDIFY'); sol.thickness = 0.14
+        obj_set(ro, roofm, 'none')
+    zt = z0 + H1
+    gable_roof(-HW / 2, HW / 2, -HD / 2, HD / 2, zt, 2.3, 'roof_main')
+    box('soffit', (HW + 1.0, HD + 1.0, 0.06), (0, 0, zt + 0.02), trim, 'trim')
+    box('fascia', (HW + 1.0, 0.06, 0.2), (0, -HD / 2 - 0.52, zt - 0.04), trim, 'trim', 0.01)
+    box('frieze', (HW, 0.05, 0.2), (0, fy, zt - 0.12), trim, 'trim', 0.005)
+    for sx in (-1, 1):
+        box('corner', (0.16, 0.06, H1), (sx * (HW / 2 - 0.08), fy, z0 + H1 / 2), trim, 'trim', 0.005)
+    gl = mat('ext_glass', (0.12, 0.14, 0.16), rough=0.05, spec=0.8)
+    shut = mat('shutter', (0.8, 0.8, 0.79), rough=0.45)
+    def ewin(cx, zb, w=0.95, h=1.45, shutters=True, y=fy):
+        box('ew_glass', (w, 0.02, h), (cx, y - 0.01, zb + h / 2), gl)
+        for nm, s_, c in (('ew_l', (0.11, 0.05, h + 0.22), (cx - w / 2 - 0.055, y - 0.03, zb + h / 2)),
+                          ('ew_r', (0.11, 0.05, h + 0.22), (cx + w / 2 + 0.055, y - 0.03, zb + h / 2)),
+                          ('ew_t', (w + 0.36, 0.07, 0.16), (cx, y - 0.04, zb + h + 0.1)),
+                          ('ew_b', (w + 0.3, 0.08, 0.07), (cx, y - 0.04, zb - 0.04)),
+                          ('ew_mid', (w, 0.05, 0.05), (cx, y - 0.025, zb + h / 2)),
+                          ('ew_mh1', (w, 0.04, 0.025), (cx, y - 0.02, zb + h / 4)),
+                          ('ew_mh2', (w, 0.04, 0.025), (cx, y - 0.02, zb + 3 * h / 4))):
+            box(nm, s_, c, trim, 'trim', 0.004)
+        nv = max(2, int(round(w / 0.45)))
+        for i in range(1, nv):
+            box('ew_mv', (0.03, 0.04, h), (cx - w / 2 + w * i / nv, y - 0.02, zb + h / 2), trim, 'trim', 0.004)
+        if shutters:
+            for sd in (-1, 1):
+                sx = cx + sd * (w / 2 + 0.11 + 0.24)
+                box('shutter', (0.45, 0.04, h + 0.1), (sx, y - 0.03, zb + h / 2), shut, 'accent', 0.005)
+                for k in range(9):
+                    box('louver', (0.38, 0.02, 0.03), (sx, y - 0.055, zb + 0.12 + k * (h - 0.15) / 9), shut, 'accent')
+    ewin(-6.2, z0 + 0.85, 1.0, 1.4)
+    ewin(-3.6, z0 + 0.85, 1.8, 1.4)
+    # porch: slab, columns, front-facing gable
+    px0, px1, pd = -2.3, 1.1, 1.9
+    stone = mat('stone', (0.58, 0.56, 0.52), rough=0.85, bump=bump_noise(0.3, 20))
+    box('porch_slab', (px1 - px0 + 0.3, pd + 0.2, z0), ((px0 + px1) / 2, -HD / 2 - pd / 2, z0 / 2), stone, bevel=0.01)
+    box('porch_step', (1.8, 0.4, z0 / 2), ((px0 + px1) / 2, -HD / 2 - pd - 0.25, z0 / 4), stone, bevel=0.01)
+    for cx in (px0 + 0.15, px1 - 0.15):
+        box('col', (0.24, 0.24, H1 - 0.3), (cx, -HD / 2 - pd + 0.15, z0 + (H1 - 0.3) / 2), trim, 'trim', 0.01)
+        box('col_base', (0.32, 0.32, 0.18), (cx, -HD / 2 - pd + 0.15, z0 + 0.09), trim, 'trim', 0.01)
+        box('col_cap', (0.32, 0.32, 0.12), (cx, -HD / 2 - pd + 0.15, z0 + H1 - 0.36), trim, 'trim', 0.01)
+    box('porch_beam', (px1 - px0 + 0.1, 0.26, 0.3), ((px0 + px1) / 2, -HD / 2 - pd + 0.15, zt - 0.15), trim, 'trim', 0.01)
+    box('porch_ceiling', (px1 - px0, pd, 0.05), ((px0 + px1) / 2, -HD / 2 - pd / 2, zt - 0.02), trim, 'trim')
+    gable_roof(px0, px1, -HD / 2 - pd, -HD / 2 + 2.5, zt, 1.35, 'roof_porch', axis='y', over=0.35)
+    # gable face (siding) + rake trim
+    gv = [(px0 - 0.05, -HD / 2 - pd + 0.02, zt), (px1 + 0.05, -HD / 2 - pd + 0.02, zt), ((px0 + px1) / 2, -HD / 2 - pd + 0.02, zt + 1.18)]
+    me = bpy.data.meshes.new('gable'); me.from_pydata(gv, [], [(0, 1, 2)]); me.update()
+    go = bpy.data.objects.new('gable_face', me); bpy.context.collection.objects.link(go)
+    obj_set(go, siding, 'walls')
+    half = (px1 - px0) / 2 + 0.4; ang = math.atan2(1.35, half)
+    for sd in (-1, 1):
+        o = box('rake', (math.hypot(half, 1.35) + 0.1, 0.05, 0.16), ((px0 + px1) / 2 + sd * half / 2, -HD / 2 - pd - 0.33, zt + 1.35 / 2 + 0.02), trim, 'trim', 0.008)
+        o.rotation_euler = (0, sd * ang, 0)
+    # front door
+    dw, dh = 0.95, 2.1; dxc = (px0 + px1) / 2
+    box('fdoor', (dw, 0.06, dh), (dxc, fy - 0.02, z0 + dh / 2), accent, 'accent', 0.005)
+    for i, (zz, ph) in enumerate(((0.18, 0.7), (0.98, 0.5))):
+        for j in (-1, 1):
+            box('fdoor_panel', (0.34, 0.015, ph), (dxc + j * 0.21, fy - 0.055, z0 + zz + ph / 2), accent, 'accent', 0.01)
+    box('fdoor_lite', (0.7, 0.012, 0.4), (dxc, fy - 0.055, z0 + 1.78), gl)
+    sphere('fknob', 0.035, (dxc + 0.37, fy - 0.08, z0 + 1.0), M_BRASS())
+    for sd in (-1, 1):
+        box('fdoor_cas', (0.13, 0.06, dh + 0.1), (dxc + sd * (dw / 2 + 0.065), fy - 0.04, z0 + (dh + 0.1) / 2), trim, 'trim', 0.006)
+    box('fdoor_head', (dw + 0.4, 0.08, 0.18), (dxc, fy - 0.05, z0 + dh + 0.17), trim, 'trim', 0.008)
+    # garage on the right
+    gx, gw, gh = 5.0, 4.9, 2.15
+    box('garage_door', (gw, 0.05, gh), (gx, fy - 0.01, gh / 2 + 0.02), trim, 'trim', 0.004)
+    for r in range(4):
+        for c in range(8):
+            box('gpanel', (gw / 8 - 0.09, 0.012, gh / 4 - 0.1), (gx - gw / 2 + gw * (c + 0.5) / 8, fy - 0.04, 0.02 + gh * (r + 0.5) / 4), trim, 'trim', 0.012)
+    for r in range(1, 4):
+        box('gseam', (gw, 0.004, 0.008), (gx, fy - 0.037, 0.02 + gh * r / 4), mat('toe', (0.1, 0.1, 0.1), rough=0.8))
+    for sd in (-1, 1):
+        box('g_cas', (0.14, 0.06, gh + 0.12), (gx + sd * (gw / 2 + 0.07), fy - 0.04, (gh + 0.12) / 2), trim, 'trim', 0.006)
+    box('g_head', (gw + 0.4, 0.07, 0.2), (gx, fy - 0.045, gh + 0.14), trim, 'trim', 0.008)
+    lamp = mat('lantern', (0.03, 0.03, 0.03), rough=0.4, metal=0.8)
+    for lx in (gx - gw / 2 - 0.5, gx + gw / 2 + 0.5):
+        box('lantern', (0.14, 0.12, 0.3), (lx, fy - 0.08, 2.05), lamp, bevel=0.01)
+    drive = mat('driveway', (0.42, 0.42, 0.42), rough=0.9, bump=bump_noise(0.3, 40))
+    box('driveway', (gw + 0.6, 14, 0.02), (gx, fy - 7.0, 0.01), drive)
+    path = mat('path', (0.55, 0.52, 0.47), rough=0.9, bump=bump_tiles(1.2, 0.5, 0.5))
+    box('path', (1.3, 9, 0.02), (dxc, fy - pd - 4.9, 0.01), path)
+    hedge = mat('shrub', (0.08, 0.2, 0.07), rough=0.95, tex=tex_noise_color((0.004, 0.018, 0.004), (0.03, 0.085, 0.025), 30, 10), bump=bump_noise(1.0, 55))
+    for i in range(7):
+        r = 0.46 + 0.07 * ((i * 37) % 5) / 4
+        sphere('shrub%d' % i, r, (-7.3 + i * 0.75, fy - 0.65, r * 0.75), hedge, scale=(1.0, 0.9, 0.85))
+    for bx_ in (1.75, 8.1):
+        sphere('shrub_r', 0.5, (bx_, fy - 0.6, 0.38), hedge, scale=(1.0, 0.9, 0.85))
+    sun((math.radians(50), 0, math.radians(-30)), 3.5, 1.0)
+    camera((-1.5, -19.5, 1.75), (0.3, 0, 2.3), lens=27)
+
 ROOMS = {
-    'living': room_living, 'bedroom': room_bedroom, 'kitchen': room_kitchen,
-    'dining': room_dining, 'exterior': room_exterior,
+    'living': room_living, 'family': room_family, 'bedroom': room_bedroom, 'primary': room_primary, 'kids': room_kids,
+    'kitchen': room_kitchen, 'kitchen2': room_kitchen2, 'dining': room_dining, 'bathroom': room_bathroom,
+    'office': room_office, 'hallway': room_hallway, 'exterior': room_exterior, 'exterior2': room_exterior2,
 }
 
 # ---------------------------------------------------------------- rendering

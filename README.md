@@ -28,7 +28,7 @@ Ao jogar a foto, o app roda no próprio aparelho um modelo de reconhecimento de 
 - Modelo: `tools/export_segmodel.py` converte o arquivo TFLite oficial (TensorFlow Models, Apache-2.0) em `models/seg-graph.json` + `models/seg-weights.bin`.
 
 ### Ambientes prontos (3D, troca de cor perfeita)
-Na etapa *Fotos*, o botão **Ambientes prontos** abre 5 ambientes renderizados em 3D (sala, quarto com parede de destaque, cozinha, sala de jantar e fachada colonial). Como cada parede, teto, trim, porta, armário e destaque é um objeto separado no 3D, as áreas são exatas e a troca de cor sai perfeita. Útil quando não há foto boa do cômodo do cliente.
+Na etapa *Fotos*, o botão **Ambientes prontos** abre 13 ambientes renderizados em 3D: sala de estar, sala com lareira e estantes, cozinha, cozinha com ilha, sala de jantar, suíte principal, quarto com parede de destaque, quarto infantil, banheiro, escritório, corredor, fachada colonial e fachada térrea com varanda. Como cada parede, teto, trim, porta, armário e destaque é um objeto separado no 3D, as áreas são exatas e a troca de cor sai perfeita. Útil quando não há foto boa do cômodo do cliente.
 
 - Gerados com Blender/Cycles por `tools/rooms/build_rooms.py` e empacotados por `tools/rooms/pack_rooms.py` em `rooms/rooms.js` (foto + áreas).
 - Para criar mais ambientes: acrescente uma função `room_*` em `build_rooms.py`, rode o build (`pip install bpy`) e o pack.
