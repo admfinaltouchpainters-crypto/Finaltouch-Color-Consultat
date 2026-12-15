@@ -135,10 +135,10 @@
     if ((a.exposure === 'north' || a.light === 'low') && c.temp === 'cool' && c.C > 0.015 && c.lrv > 30) {
       s -= 1.2;
     }
-    if ((a.exposure === 'north' || a.light === 'low') && c.temp === 'warm') {
+    if (a.project !== 'exterior' && (a.exposure === 'north' || a.light === 'low') && c.temp === 'warm') {
       why.push('the warm undertone balances the cooler, softer light in this room');
     }
-    if ((a.exposure === 'south' || a.light === 'high') && c.temp === 'cool') {
+    if (a.project !== 'exterior' && (a.exposure === 'south' || a.light === 'high') && c.temp === 'cool') {
       why.push('strong sunlight keeps this cooler tone from feeling cold');
     }
 

@@ -26,9 +26,9 @@
       <a href="#presentation" data-view="presentation"><b>4</b> Apresentação</a>
     </nav>
     <div class="tools">
-      <button class="ghost" id="btnCatalog" type="button" title="Procurar qualquer cor por nome ou código">Catálogo</button>
-      <button class="ghost" id="btnProjects" type="button">Projetos</button>
-      <button class="ghost" id="btnSettings" type="button">Configurações</button>
+      <button id="btnCatalog" type="button" title="Procurar qualquer cor por nome ou código">Catálogo</button>
+      <button id="btnProjects" type="button">Projetos</button>
+      <button id="btnSettings" type="button">Configurações</button>
     </div>
   </div>
 </header>
@@ -38,14 +38,16 @@
   <section class="view" id="view-interview" hidden>
     <div class="view-head">
       <div>
-        <p class="eyebrow">Etapa 1 · Entrevista com o cliente</p>
         <h1>O que o cliente quer sentir no espaço</h1>
         <p class="lede">Leia a pergunta em inglês para o cliente. A tradução em cinza é só para você. Toque nas respostas.</p>
       </div>
       <span id="sampleBadge" class="badge" hidden>Exemplo preenchido · troque pelos dados do cliente</span>
     </div>
-    <div class="card client-card">
-      <h2 class="card-title">Cliente</h2>
+    <div class="client-card">
+      <div>
+        <h2 class="card-title">Cliente</h2>
+        <p class="card-sub">Nome, cidade e cômodo aparecem na capa da apresentação.</p>
+      </div>
       <div class="grid-form">
         <label>Nome do cliente<input id="c_name" autocomplete="off" placeholder="Ex.: Sarah &amp; Mike Johnson"></label>
         <label>Cidade<input id="c_town" autocomplete="off" placeholder="Ex.: Rumson, NJ"></label>
@@ -58,6 +60,7 @@
     </div>
     <div id="questions"></div>
     <div class="actions-bar">
+      <p class="muted">Pode gerar com respostas parciais e voltar aqui depois.</p>
       <button class="primary big" id="btnRecommend" type="button">Gerar 3 opções de cores →</button>
     </div>
   </section>
@@ -66,7 +69,6 @@
   <section class="view" id="view-colors" hidden>
     <div class="view-head">
       <div>
-        <p class="eyebrow">Etapa 2 · Recomendações</p>
         <h1>Três opções completas</h1>
         <p class="lede">Cada opção já vem com parede, trim e teto combinando. Toque em <b>Trocar</b> para escolher outra cor. Todos os códigos são os oficiais de loja.</p>
       </div>
@@ -82,9 +84,8 @@
   <section class="view" id="view-photos" hidden>
     <div class="view-head">
       <div>
-        <p class="eyebrow">Etapa 3 · Visualizador</p>
         <h1>Pintar a foto do cliente</h1>
-        <p class="lede">Jogue a foto: o reconhecimento de ambientes acha paredes, teto, portas e armários e o app pinta as 3 opções com a cor exata. O trim você marca com um toque na Seleção inteligente. Se quiser ajustar, use a Seleção inteligente, o Pincel ou a Borracha.</p>
+        <p class="lede">Jogue a foto: o app acha paredes, teto, portas e armários e pinta as 3 opções com a cor exata. O trim você marca com um toque. Para ajustar, use a Seleção inteligente, o Pincel ou a Borracha.</p>
       </div>
       <div class="row-gap">
         <label class="button primary file-btn">Adicionar fotos<input id="photoInput" type="file" accept="image/*" multiple></label>
@@ -137,8 +138,9 @@
         </div>
         <div class="stage" id="stage">
           <div class="stage-empty" id="stageEmpty">
-            <p><b>Nenhuma foto ainda.</b></p>
-            <p>Tire fotos do ambiente com boa luz, de frente para as paredes, e adicione aqui. Pode adicionar várias.</p>
+            <b>Comece por uma foto</b>
+            <p>Foto do cômodo com boa luz, de frente para as paredes. O app acha parede, teto, portas e armários e pinta as 3 opções. Sem foto boa? Use um ambiente pronto.</p>
+            <div class="row-gap"><label class="button primary file-btn">Adicionar fotos<input id="photoInput2" type="file" accept="image/*" multiple></label><button class="ghost" id="btnSamplePhoto2" type="button">Ambientes prontos</button></div>
           </div>
           <div class="canvas-box" id="canvasBox" hidden>
             <canvas id="cv"></canvas>
@@ -162,7 +164,6 @@
   <section class="view" id="view-presentation" hidden>
     <div class="view-head no-print">
       <div>
-        <p class="eyebrow">Etapa 4 · Apresentação</p>
         <h1>Apresentação para o cliente</h1>
         <p class="lede">Em inglês, com a marca Final Touch. Para PDF: <b>Salvar PDF</b> → destino “Salvar como PDF”. No celular use Compartilhar → Imprimir.</p>
       </div>
@@ -172,6 +173,7 @@
         <button class="primary" id="btnPrint" type="button">Salvar PDF / Imprimir</button>
       </div>
     </div>
+    <div class="pres-warn no-print" id="presWarn" hidden></div>
     <div id="report" class="report"></div>
   </section>
 </main>
@@ -256,6 +258,7 @@
 <script src="js/ai.js"></script>
 <script src="js/store.js"></script>
 <script src="js/segment.js"></script>
+<script src="js/brand.js"></script>
 <script src="js/report.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var F = window.FTColor, Q = window.FTQuestions, R = window.FTRecommend, V = window.FTVisualizer;
-  var S = window.FTStore, AI = window.FTAI, REP = window.FTReport;
+  var S = window.FTStore, AI = window.FTAI, REP = window.FTReport, B = window.FTBrand;
   var esc = REP.esc;
 
   F.loadCatalog(window.FT_BM, window.FT_SW);
@@ -132,7 +132,7 @@
     var a = state.answers, html = '', lastSec = null;
     Q.list.forEach(function (q) {
       if (q.showIf && !q.showIf(a)) return;
-      if (q.section !== lastSec) { if (lastSec) html += '</div>'; html += '<div class="q-section"><h2>' + esc(q.section) + '</h2>'; lastSec = q.section; }
+      if (q.section !== lastSec) { if (lastSec) html += '</div></div>'; html += '<div class="q-section"><h2>' + esc(q.section) + '</h2><div class="q-list">'; lastSec = q.section; }
       html += '<div class="q" data-q="' + q.id + '"><div class="q-text">' + esc(q.q) + '</div><div class="q-pt">' + esc(q.pt) + (q.max ? ' · até ' + q.max : '') + '</div>';
       if (q.type === 'text') {
         html += '<textarea id="q_' + q.id + '" data-text="' + q.id + '" placeholder="Anote aqui">' + esc(a[q.id] || '') + '</textarea>';
@@ -150,7 +150,7 @@
       }
       html += '</div>';
     });
-    if (lastSec) html += '</div>';
+    if (lastSec) html += '</div></div>';
     $('#questions').innerHTML = html;
   }
   var FAM_SW = { white: '#F2F0EA', cream: '#F1E7CF', greige: '#CFC8BA', gray: '#B9BCBD', beige: '#D8C6A8', taupe: '#9C8B7E', black: '#333436', brown: '#7A5A44', blue: '#7FA3C4', navy: '#2F3D4C', teal: '#4E8C8C', green: '#4F7A55', sage: '#A8B39A', yellow: '#E6C76A', orange: '#C2714F', pink: '#E3B5B0', red: '#9B2E2E', purple: '#8E7AA8' };
@@ -203,19 +203,19 @@
   /* ---------- 2. options ---------- */
   function slotHTML(o, k, c) {
     var project = state.answers.project;
-    if (!c) return '<div class="slot"><div class="sw" style="background:repeating-linear-gradient(45deg,#ddd 0 6px,#f4f4f4 6px 12px)"></div><div class="slot-info"><div class="slot-surface">' + esc(R.surfaceLabel(k, project, 'pt')) + '</div><div class="slot-name">Escolher cor</div></div><button type="button" class="ghost sm" data-swap="' + o.id + ':' + k + '">Escolher</button></div>';
+    if (!c) return '<div class="slot">' + B.stroke('#E3E6EA', { label: 'sem cor' }) + '<div class="slot-info"><div class="slot-surface">' + esc(R.surfaceLabel(k, project, 'pt')) + '</div><div class="slot-name">Escolher cor</div></div><button type="button" class="textbtn" data-swap="' + o.id + ':' + k + '">Escolher</button></div>';
     var m = R.crossMatch(c);
     return '<div class="slot">' +
-      '<div class="sw" style="background:' + c.hex + '" title="' + c.hex + '"></div>' +
+      B.stroke(c.hex, { label: c.name }) +
       '<div class="slot-info">' +
       '<div class="slot-surface">' + esc(R.surfaceLabel(k, project, 'pt')) + '</div>' +
       '<div class="slot-name">' + esc(c.name) + '</div>' +
       '<div class="slot-meta">' + (c.brand === 'BM' ? 'Benjamin Moore' : 'Sherwin-Williams') + ' · <b>' + esc(c.code) + '</b> · LRV ' + Math.round(c.lrv) + (c.locator ? ' · leque ' + esc(c.locator) : '') + '</div>' +
       (m ? '<div class="slot-match">Na ' + (c.brand === 'BM' ? 'SW' : 'BM') + ': ' + esc(m.c.name) + ' ' + esc(m.c.code) + ' (' + matchPt(m.d) + ')</div>' : '') +
       '</div>' +
-      '<div class="row-gap" style="flex-direction:column;align-items:stretch">' +
-      '<button type="button" class="ghost sm" data-swap="' + o.id + ':' + k + '">Trocar</button>' +
-      '<button type="button" class="ghost copy" data-copy="' + esc(c.name + ' ' + c.code + ' (' + F.brandName(c.brand) + ')') + '">Copiar</button>' +
+      '<div class="slot-btns">' +
+      '<button type="button" class="textbtn" data-swap="' + o.id + ':' + k + '">Trocar</button>' +
+      '<button type="button" class="textbtn copy" data-copy="' + esc(c.name + ' ' + c.code + ' (' + F.brandName(c.brand) + ')') + '">Copiar</button>' +
       '</div></div>';
   }
   function matchPt(d) {
@@ -230,15 +230,13 @@
       var o = hydrate(so), wall = o.slots.walls && o.slots.walls.c;
       var trim = o.slots.trim && o.slots.trim.c, ceil = o.slots.ceiling && o.slots.ceiling.c;
       html += '<article class="opt">' +
-        '<div class="opt-hero" style="background:' + (wall ? wall.hex : '#ddd') + ';color:' + (wall ? F.textOn(wall) : '#000') + '">' +
-        (ceil ? '<div class="ceil" style="background:' + ceil.hex + '"></div>' : '') +
-        (trim ? '<div class="trimline" style="background:' + trim.hex + '"></div>' : '') +
-        '<div><span class="tag">Opção ' + o.id + ' · ' + esc(o.title) + '</span><h3>' + esc(wall ? wall.name : '') + '</h3></div></div>' +
+        '<div class="opt-scene">' + B.scene(o.slots, state.answers.project, { label: 'Opção ' + o.id + ' desenhada nas cores escolhidas' }) + '<span class="opt-letter">' + o.id + '</span></div>' +
+        '<div class="opt-title"><span>Opção ' + o.id + ' · ' + esc(o.title) + '</span><h3>' + esc(wall ? wall.name : 'Escolha a parede') + '</h3></div>' +
         '<div class="opt-body">';
       Object.keys(o.slots).forEach(function (k) { html += slotHTML(o, k, o.slots[k].c); });
-      if (o.why && o.why.length) html += '<ul class="why">' + o.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
+      if (o.why && o.why.length) html += '<ul class="why">' + o.why.map(function (w) { return '<li>' + esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.</li>'; }).join('') + '</ul>';
       if (o.alternates.length) {
-        html += '<div class="alts"><span class="lbl">Parede, outras parecidas:</span>' + o.alternates.map(function (c) {
+        html += '<div class="alts"><span class="lbl">Outras paredes parecidas</span>' + o.alternates.map(function (c) {
           return '<button type="button" class="alt" data-alt="' + o.id + ':' + c.key + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + '</button>';
         }).join('') + '</div>';
       }
@@ -588,6 +586,11 @@
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); }
   });
 
+  $('#photoInput2').addEventListener('change', function (e) {
+    var main = $('#photoInput'), dt = new DataTransfer();
+    Array.prototype.forEach.call(e.target.files || [], function (f) { dt.items.add(f); });
+    e.target.value = ''; main.files = dt.files; main.dispatchEvent(new Event('change'));
+  });
   $('#photoInput').addEventListener('change', function (e) {
     var files = Array.prototype.slice.call(e.target.files || []);
     e.target.value = '';
@@ -647,7 +650,7 @@
       for (var i = 0; i < n; i++) if (masks.accent[i]) wm[i] = 255;
       delete masks.accent;
     }
-    var ph = { id: 'p' + Date.now().toString(36), name: r.name, w: r.w, h: r.h, src: r.src, masks: masks, renders: {}, ai: {}, useAi: {}, room: r.id };
+    var ph = { id: 'p' + Date.now().toString(36), name: r.name, nameEn: r.nameEn, w: r.w, h: r.h, src: r.src, masks: masks, renders: {}, ai: {}, useAi: {}, room: r.id };
     state.photos.push(ph); ui.photo = ph.id; ui.undo = [];
     ensureWork(ph.id).then(function (w) {
       state.options.forEach(function (o) { ph.renders[o.id] = w.toDataURL(optColors(o), 0.88); });
@@ -658,6 +661,7 @@
   }
 
   $('#btnSamplePhoto').addEventListener('click', openRooms);
+  $('#btnSamplePhoto2').addEventListener('click', openRooms);
   $('#btnSamplePhotoOld') && $('#btnSamplePhotoOld').addEventListener('click', function () {
     var p = samplePhoto();
     state.photos.push(p); ui.photo = p.id; persist(); renderPhotos();
@@ -706,7 +710,7 @@
     var html = '';
     state.options.forEach(function (o) {
       var c = F.get(o.slots.walls.key);
-      if (ph.renders[o.id]) html += '<div class="render"><img src="' + ph.renders[o.id] + '" alt="Opção ' + o.id + '"><div><span><b>Opção ' + o.id + '</b> · ' + esc(c ? c.name : '') + '</span>' +
+      if (ph.renders[o.id]) html += '<div class="render"><img src="' + ph.renders[o.id] + '" alt="Opção ' + o.id + '"><div><span><i style="background:' + (c ? c.hex : '#ccc') + '"></i><b>Opção ' + o.id + '</b> · ' + esc(c ? c.name : '') + '</span>' +
         (ph.ai[o.id] && !(ph.useAi || {})[o.id] ? '<span class="muted small">usando versão local</span>' : '') + '</div></div>';
       if (ph.ai[o.id]) {
         var on = (ph.useAi || {})[o.id];
@@ -864,6 +868,11 @@
   /* ---------- 4. presentation ---------- */
   function logoSrc() { return settings.logo || 'assets/logo.svg'; }
   function buildReport() {
+    var miss = [];
+    if (!settings.hic) miss.push('o número NJ HIC (obrigatório em material para cliente em NJ)');
+    if (!settings.consultant) miss.push('o nome do consultor');
+    $('#presWarn').hidden = !miss.length;
+    $('#presWarn').innerHTML = miss.length ? 'Falta ' + miss.join(' e ') + '. Preencha em <button type="button" class="linkish" data-open-settings>Configurações</button>.' : '';
     $('#report').innerHTML = REP.build(state, {
       settings: settings, logo: logoSrc(), options: state.options.map(hydrate),
       compare: $('#optCompare').checked, shopping: $('#optShopping').checked
@@ -875,6 +884,7 @@
     refreshAllRenders(false).then(function (changed) { if (changed && ui.view === 'presentation') buildReport(); })
       .catch(function (e) { console.warn(e); });
   }
+  $('#presWarn').addEventListener('click', function (e) { if (e.target.closest('[data-open-settings]')) $('#btnSettings').click(); });
   $('#optCompare').addEventListener('change', renderReport);
   $('#optShopping').addEventListener('change', renderReport);
   $('#btnPrint').addEventListener('click', function () {
